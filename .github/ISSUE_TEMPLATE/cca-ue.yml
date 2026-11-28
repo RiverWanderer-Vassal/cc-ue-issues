@@ -1,7 +1,7 @@
 name: "CCA UE: problem or crash"
 description: "Something went wrong in Commands & Colors: Ancients UE. The module's Report button fills most of this in for you."
 title: "[CCA UE] "
-labels: ["cca-ue", "bug", "needs-triage"]
+labels: ["mod: C&C Ancients UE", "vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors", "bug", "needs-triage"]
 type: Bug
 body:
   - type: markdown

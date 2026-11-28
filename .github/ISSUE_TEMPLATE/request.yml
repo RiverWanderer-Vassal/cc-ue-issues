@@ -11,6 +11,7 @@ body:
         - Commands & Colors: Ancients UE
         - Commands & Colors: Medieval UE
         - Commands & Colors: Samurai Battles UE
+        - The Weimar Republic Extended Edition
     validations:
       required: true
   - type: textarea

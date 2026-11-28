@@ -1,7 +1,7 @@
 name: "CCN UE: problem or crash"
 description: "Something went wrong in Commands & Colors: Napoleonics UE. The module's Report button fills most of this in for you."
 title: "[CCN UE] "
-labels: ["ccn-ue", "bug", "needs-triage"]
+labels: ["mod: C&C Napoleonics UE", "vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors", "bug", "needs-triage"]
 type: Bug
 body:
   - type: markdown
