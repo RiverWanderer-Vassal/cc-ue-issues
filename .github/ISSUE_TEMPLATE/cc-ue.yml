@@ -1,7 +1,7 @@
-name: "CCA UE: problem or crash"
-description: "Something went wrong in Commands & Colors: Ancients UE. The module's Report button fills most of this in for you."
-title: "[CCA UE] "
-labels: ["mod: C&C Ancients UE", "vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors", "bug", "needs-triage"]
+name: "Commands & Colors UE: problem or crash"
+description: "Something went wrong in a Commands & Colors Ultimate Edition module (Napoleonics, Ancients, Medieval or Samurai Battles). The module's Report button fills most of this in for you."
+title: "[C&C UE] "
+labels: ["vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors", "bug", "needs-triage"]
 type: Bug
 body:
   - type: markdown
@@ -9,6 +9,18 @@ body:
       value: |
         Thanks for reporting. Please **attach the files** the module prepared (listed in the Files box below): the game log
         replays the game exactly, which is usually all it takes to find the fault.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: "Sets the report's module category, e.g. mod: C&C Napoleonics UE."
+      options:
+        - "Commands & Colors: Napoleonics UE"
+        - "Commands & Colors: Ancients UE"
+        - "Commands & Colors: Medieval UE"
+        - "Commands & Colors: Samurai Battles UE"
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
@@ -51,5 +63,5 @@ body:
     id: debug
     attributes:
       label: Debug details
-      description: "Filled in by Help › Report an issue (GitHub)… where the module offers it; for a long game, paste them from the clipboard (they are copied there for you). They hold every action of the game, so it can be replayed exactly."
+      description: "Filled in by Help › Report an issue (GitHub)… in the module (CCN also More… › Report an issue); for a long game, paste them from the clipboard (they are copied there for you). They hold every action of the game, so it can be replayed exactly."
       render: text
