@@ -6,7 +6,7 @@ This is where to report problems with, and ask for changes to, Mark Benson's Vas
   modules for GMT Games' Commands & Colors series)
 - The Weimar Republic Extended Edition (built on Joel Toppen's original Vassal module)
 
-**[Report a problem](../../issues/new/choose)**: pick the form for your game (one for all the Commands & Colors UE modules, choosing the module in it). No GitHub account is needed: each module's
+**[Report a problem](../../issues/new/choose)**: pick **Commands & Colors UE** for those modules, or **Other modules** for the rest; choose your module in the form. No GitHub account is needed: each module's
 **Report an issue** in its Help menu sends the report for you, with the details filled in. Please attach the game log
 the module names: it replays the game exactly, which is usually all it takes to find the fault.
 

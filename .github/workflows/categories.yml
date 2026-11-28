@@ -22,6 +22,7 @@ jobs:
               "Commands & Colors: Medieval UE": ["mod: C&C Medieval UE", ...CC],
               "Commands & Colors: Samurai Battles UE": ["mod: C&C Samurai Battles UE", ...CC],
               "The Weimar Republic Extended Edition": ["mod: Weimar Republic XE", "vendor: GMT Games", "designer: Gunnar Holmbäck"],
+              "Racket Dice": ["mod: Racket Dice", "designer: Matt Calkins"],
             };
             const issue = context.payload.issue;
             if (issue.labels.some((l) => l.name.startsWith("mod: "))) return;
