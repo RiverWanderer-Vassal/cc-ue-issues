@@ -1,19 +1,23 @@
-# Commands & Colors UE modules: bug reports
+# Vassal module issues: bug reports and requests
 
-This is where to report problems with the **Ultimate Edition (UE)** VASSAL modules for GMT Games' Commands & Colors
-series:
+This is where to report problems with, and ask for changes to, Mark Benson's Vassal modules:
 
-- Commands & Colors: Napoleonics UE
-- Commands & Colors: Ancients UE
-- Commands & Colors: Medieval UE
-- Commands & Colors: Samurai Battles UE
+- Commands & Colors: Napoleonics UE, Ancients UE, Medieval UE and Samurai Battles UE (the **Ultimate Edition**
+  modules for GMT Games' Commands & Colors series)
+- The Weimar Republic Extended Edition (built on Joel Toppen's original Vassal module)
 
-**[Report a problem](../../issues/new/choose)**: pick your module's form. If the module itself hits an error, its
-**Report** button opens the right form with the details filled in. Please attach the game log the module names: it
-replays the game exactly, which is usually all it takes to find the fault.
+**[Report a problem](../../issues/new/choose)**: pick your module's form. No GitHub account is needed: each module's
+**Report an issue** in its Help menu sends the report for you, with the details filled in. Please attach the game log
+the module names: it replays the game exactly, which is usually all it takes to find the fault.
 
-This repository holds issues only; the modules' code is kept elsewhere. The older (non-UE) modules have their own
-repositories: [ccnapoleonics](https://github.com/RiverWanderer-Vassal/ccnapoleonics),
+## Categories
+Every report carries readable categories, so you can list one module's or one game's reports:
+**mod:** the module (e.g. *mod: Weimar Republic XE*), **vendor:** the game's publisher, **designer:** the game's
+designer, and **series:** where the game belongs to one (e.g. *series: Commands & Colors*). Click a category on any
+issue to see all the reports in it.
+
+This repository holds issues and module releases only; the modules' code is kept elsewhere. The older (non-UE)
+C&C modules have their own repositories: [ccnapoleonics](https://github.com/RiverWanderer-Vassal/ccnapoleonics),
 [ccnapoleonicsEpic](https://github.com/RiverWanderer-Vassal/ccnapoleonicsEpic) and
 [congressofvienna](https://github.com/RiverWanderer-Vassal/congressofvienna).
 
@@ -48,6 +52,7 @@ Changes to this repository follow the UE git workflow in `RiverWanderer-Vassal/c
 
 ---
 Commands & Colors: Napoleonics, Ancients, Medieval and Samurai Battles are designed by Richard Borg and published by
-GMT Games, LLC; game material © GMT Games, LLC, used under GMT's terms for electronic versions. The UE modules are
-unofficial: not GMT products and not endorsed by GMT Games or Richard Borg. Modules © 2026 Mark Benson, all rights
-reserved.
+GMT Games, LLC; The Weimar Republic is designed by Gunnar Holmbäck and published by GMT Games, LLC. Game material
+© GMT Games, LLC, used under GMT's terms for electronic versions. The modules are unofficial: not GMT products and
+not endorsed by GMT Games or the designers. The Weimar Republic Extended Edition extends Joel Toppen's original Vassal
+module. Modules © 2026 Mark Benson, all rights reserved.

@@ -1,0 +1,30 @@
+name: Categories
+# A report from the request form (or written by hand) names its module under "### Module": give it that module's
+# categories (Mark, 28 Nov 2026: "mod:", "vendor:", "designer:" and, where the game has one, "series:"). Reports from a
+# module's own form or the report service already carry them. Keep in step with labels.yml.
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  categories:
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const CC = ["vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors"];
+            const MODULES = {
+              "Commands & Colors: Napoleonics UE": ["mod: C&C Napoleonics UE", ...CC],
+              "Commands & Colors: Ancients UE": ["mod: C&C Ancients UE", ...CC],
+              "Commands & Colors: Medieval UE": ["mod: C&C Medieval UE", ...CC],
+              "Commands & Colors: Samurai Battles UE": ["mod: C&C Samurai Battles UE", ...CC],
+              "The Weimar Republic Extended Edition": ["mod: Weimar Republic XE", "vendor: GMT Games", "designer: Gunnar Holmbäck"],
+            };
+            const issue = context.payload.issue;
+            if (issue.labels.some((l) => l.name.startsWith("mod: "))) return;
+            const m = /^### Module\s*\n+([^\n]+)/m.exec(issue.body || "");
+            const labels = m && MODULES[m[1].trim()];
+            if (labels) await github.rest.issues.addLabels({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, labels });

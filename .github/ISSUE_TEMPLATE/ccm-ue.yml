@@ -1,7 +1,7 @@
 name: "CCM UE: problem or crash"
 description: "Something went wrong in Commands & Colors: Medieval UE. The module's Report button fills most of this in for you."
 title: "[CCM UE] "
-labels: ["ccm-ue", "bug", "needs-triage"]
+labels: ["mod: C&C Medieval UE", "vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors", "bug", "needs-triage"]
 type: Bug
 body:
   - type: markdown

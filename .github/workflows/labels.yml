@@ -15,10 +15,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh label create "ccn-ue" --color "1f4e9c" --description "Problem in Commands & Colors: Napoleonics UE" --force
-          gh label create "cca-ue" --color "8c5a2b" --description "Problem in Commands & Colors: Ancients UE" --force
-          gh label create "ccm-ue" --color "6b3fa0" --description "Problem in Commands & Colors: Medieval UE" --force
-          gh label create "ccsb-ue" --color "b0302a" --description "Problem in Commands & Colors: Samurai Battles UE" --force
+          # Readable categories (Mark, 28 Nov 2026: one public issues repo for every module he makes): "mod: <module>",
+          # then the game's vendor, designer and series (series only where the game has one). The old module labels are
+          # renamed, so their issues keep them. Keep in step with MODULES in fairplay-service src/reports.js.
+          rename() { if gh label list --limit 200 --json name -q '.[].name' | grep -qxF "$1"; then gh label edit "$1" --name "$2"; fi; }
+          rename "ccn-ue" "mod: C&C Napoleonics UE"
+          rename "cca-ue" "mod: C&C Ancients UE"
+          rename "ccm-ue" "mod: C&C Medieval UE"
+          rename "ccsb-ue" "mod: C&C Samurai Battles UE"
+          gh label create "mod: C&C Napoleonics UE" --color "1f4e9c" --description "Module: Commands & Colors: Napoleonics UE" --force
+          gh label create "mod: C&C Ancients UE" --color "8c5a2b" --description "Module: Commands & Colors: Ancients UE" --force
+          gh label create "mod: C&C Medieval UE" --color "6b3fa0" --description "Module: Commands & Colors: Medieval UE" --force
+          gh label create "mod: C&C Samurai Battles UE" --color "b0302a" --description "Module: Commands & Colors: Samurai Battles UE" --force
+          gh label create "mod: Weimar Republic XE" --color "7a1f1f" --description "Module: The Weimar Republic Extended Edition" --force
+          gh label create "mod: Racket Dice" --color "2b7a78" --description "Module: Racket Dice" --force
+          gh label create "vendor: GMT Games" --color "ededed" --description "Game published by GMT Games" --force
+          gh label create "designer: Richard Borg" --color "ededed" --description "Game designed by Richard Borg" --force
+          gh label create "designer: Gunnar Holmbäck" --color "ededed" --description "Game designed by Gunnar Holmbäck" --force
+          gh label create "designer: Matt Calkins" --color "ededed" --description "Game designed by Matt Calkins" --force
+          gh label create "series: Commands & Colors" --color "ededed" --description "Game in the Commands & Colors series" --force
+          gh label create "feedback" --color "c2e0c6" --description "Feedback from a module's tutorial, scenario browser or Extended Edition" --force
+          gh label create "tutorial" --color "c5def5" --description "About a module's tutorial" --force
+          gh label create "scenarios" --color "c5def5" --description "About a module's scenarios and maps" --force
+          gh label create "extended-edition" --color "c5def5" --description "About what an Extended Edition adds to the original module" --force
+          gh label create "test-report" --color "bfdadc" --description "Alpha test report sent by a module at the end of a game" --force
           gh label create "bug" --color "d73a4a" --description "Something is not working" --force
           gh label create "request" --color "a2eeef" --description "Rules question, feature or change request" --force
           gh label create "needs-triage" --color "fbca04" --description "New: not yet looked at" --force
@@ -36,3 +56,14 @@ jobs:
           gh label create "rules" --color "c5def5" --description "Rules interpretation" --force
           gh label create "duplicate" --color "cfd3d7" --description "Already reported" --force
           gh label create "not-a-bug" --color "ffffff" --description "Works as the rules say" --force
+      - name: Give every module's issues its game's categories
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag() { mod="$1"; shift; for n in $(gh issue list --state all --limit 1000 --label "$mod" --json number -q '.[].number'); do
+            args=(); for l in "$@"; do args+=(--add-label "$l"); done; gh issue edit "$n" "${args[@]}"; done; }
+          for m in "mod: C&C Napoleonics UE" "mod: C&C Ancients UE" "mod: C&C Medieval UE" "mod: C&C Samurai Battles UE"; do
+            tag "$m" "vendor: GMT Games" "designer: Richard Borg" "series: Commands & Colors"
+          done
+          tag "mod: Weimar Republic XE" "vendor: GMT Games" "designer: Gunnar Holmbäck"

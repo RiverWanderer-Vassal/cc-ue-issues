@@ -1,0 +1,51 @@
+name: "Weimar Republic XE: problem with what the Extended Edition adds"
+description: "Something went wrong in what The Weimar Republic Extended Edition adds (the tutorial, Show me, Do it for me, Check the board, term explanations, the rule books in Help, installing). The module's Help › Extended Edition › Report an issue or request sends this for you, without a GitHub account."
+title: "[weimarXE] "
+labels: ["mod: Weimar Republic XE", "vendor: GMT Games", "designer: Gunnar Holmbäck", "feedback", "extended-edition", "needs-triage"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Extended Edition builds on Joel Toppen's original Vassal module (v1.1.0). Problems with the map, pieces or
+        cards themselves belong to his module; this form is for what the Extended Edition adds. For a feature request,
+        use the *Rules question or request* form.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What you did, what you expected, and what the module did instead.
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Where in the module
+      value: Extended Edition
+  - type: input
+    id: where
+    attributes:
+      label: Lesson or scenario
+      placeholder: e.g. Tutorial step 7 of 25
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Tutorial button, Reset tutorial or Before you start
+        - A tutorial step's wording or advice
+        - Show me or Do it for me
+        - Check the board
+        - Term explanations (the tooltips)
+        - Rulebook, Playbook or FAQ in the Help menu
+        - Installing, opening or updating the module
+  - type: textarea
+    id: environment
+    attributes:
+      label: Module, VASSAL and computer
+      description: The module version (Help › Extended Edition › What the Extended Edition adds), Vassal version and operating system.
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Screenshots, or a saved game inside a .zip, if they show the problem.
