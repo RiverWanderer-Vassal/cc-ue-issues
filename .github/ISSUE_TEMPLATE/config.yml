@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Commands & Colors community (rules, scenarios, FAQs)
+  - name: "Commands & Colors: community (rules, scenarios, FAQs)"
     url: https://www.commandsandcolors.net
-    about: Rules discussion and scenario questions not about the modules themselves.
+    about: Rules discussion and scenario questions about Commands & Colors, not about the modules themselves.
+  - name: "The Weimar Republic: ask the rules notebook"
+    url: https://notebook.google.com/notebook/8f5989ab-8ed2-41c6-811c-7abec077ffcd
+    about: Questions about The Weimar Republic's rules and cards, answered from the rule books, errata and the module guide.
