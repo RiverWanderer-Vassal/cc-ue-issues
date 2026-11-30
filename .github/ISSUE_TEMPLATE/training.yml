@@ -10,15 +10,12 @@ body:
         Thank you for coaching the computer. Please **attach the zip** the module prepared (named in the Files box below):
         its game log replays the game exactly, so each comment can be looked at in the position you saw.
         Sending this report makes the game public training data; it holds no player names and no chat.
-  - type: dropdown
+  - type: input
     id: module
     attributes:
       label: Module
-      options:
-        - "Commands & Colors: Napoleonics UE"
-        - "Commands & Colors: Ancients UE"
-        - "Commands & Colors: Medieval UE"
-        - "Commands & Colors: Samurai Battles UE"
+      description: "Sets the report's module category. Filled in by the module; otherwise type its name: \"Commands & Colors: Napoleonics UE\", \"Commands & Colors: Ancients UE\", \"Commands & Colors: Medieval UE\" or \"Commands & Colors: Samurai Battles UE\"."
+      placeholder: "Commands & Colors: Ancients UE"
     validations:
       required: true
   - type: input
