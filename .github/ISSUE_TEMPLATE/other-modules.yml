@@ -9,14 +9,12 @@ body:
         For the Commands & Colors UE modules, use their own form. Where a module extends someone else's original
         (The Weimar Republic Extended Edition builds on Joel Toppen's Vassal module), this is for what the extension
         adds; problems with the original's map, pieces or cards belong to its author.
-  - type: dropdown
+  - type: input
     id: module
     attributes:
       label: Module
-      description: "Sets the report's module category, e.g. mod: Weimar Republic XE."
-      options:
-        - The Weimar Republic Extended Edition
-        - Racket Dice
+      description: "Sets the report's module category (e.g. mod: Weimar Republic XE). Filled in by the module; otherwise type its name: \"The Weimar Republic Extended Edition\" or \"Racket Dice\"."
+      placeholder: "The Weimar Republic Extended Edition"
     validations:
       required: true
   - type: dropdown

@@ -1,7 +1,9 @@
 name: Categories
-# A report from the request form (or written by hand) names its module under "### Module": give it that module's
-# categories (Mark, 28 Nov 2026: "mod:", "vendor:", "designer:" and, where the game has one, "series:"). Reports from a
-# module's own form or the report service already carry them. Keep in step with labels.yml.
+# Every form names its module under "### Module" (a text field the module fills in from the link it opens: GitHub
+# does not fill a dropdown from a link, issue #83): give the report that module's categories (Mark, 28 Nov 2026:
+# "mod:", "vendor:", "designer:" and, where the game has one, "series:"). The full name, the module's short name
+# ("CCN UE") or the short name at the start of the title ("[CCN UE 0.1.271] ...") all count, in any case.
+# Reports from the report service already carry them. Keep in step with labels.yml.
 on:
   issues:
     types: [opened, edited]
@@ -16,16 +18,23 @@ jobs:
         with:
           script: |
             const CC = ["vendor: GMT Games", "designer: Richard Borg", "series: Commands & Colors"];
-            const MODULES = {
-              "Commands & Colors: Napoleonics UE": ["mod: C&C Napoleonics UE", ...CC],
-              "Commands & Colors: Ancients UE": ["mod: C&C Ancients UE", ...CC],
-              "Commands & Colors: Medieval UE": ["mod: C&C Medieval UE", ...CC],
-              "Commands & Colors: Samurai Battles UE": ["mod: C&C Samurai Battles UE", ...CC],
-              "The Weimar Republic Extended Edition": ["mod: Weimar Republic XE", "vendor: GMT Games", "designer: Gunnar Holmbäck"],
-              "Racket Dice": ["mod: Racket Dice", "designer: Matt Calkins"],
-            };
+            const MODULES = [
+              [["Commands & Colors: Napoleonics UE", "CCN UE", "C&C Napoleonics UE"], ["mod: C&C Napoleonics UE", ...CC]],
+              [["Commands & Colors: Ancients UE", "CCA UE", "C&C Ancients UE"], ["mod: C&C Ancients UE", ...CC]],
+              [["Commands & Colors: Medieval UE", "CCM UE", "C&C Medieval UE"], ["mod: C&C Medieval UE", ...CC]],
+              [["Commands & Colors: Samurai Battles UE", "CCSB UE", "C&C Samurai Battles UE"], ["mod: C&C Samurai Battles UE", ...CC]],
+              [["The Weimar Republic Extended Edition", "Weimar Republic XE", "Weimar XE"], ["mod: Weimar Republic XE", "vendor: GMT Games", "designer: Gunnar Holmbäck"]],
+              [["Racket Dice"], ["mod: Racket Dice", "designer: Matt Calkins"]],
+            ];
+            const key = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+            const find = (s) => { const k = key(s); const e = k && MODULES.find(([names]) => names.some((n) => key(n) === k)); return e ? e[1] : null; };
             const issue = context.payload.issue;
             if (issue.labels.some((l) => l.name.startsWith("mod: "))) return;
             const m = /^### Module\s*\n+([^\n]+)/m.exec(issue.body || "");
-            const labels = m && MODULES[m[1].trim()];
+            let labels = m && find(m[1].trim());
+            if (!labels) {
+              // "[CCN UE 0.1.271] ..." : the short name is everything before the version.
+              const t = /^\[([^\]]*?)\s+v?\d[\d.]*[^\]]*\]/.exec(issue.title || "");
+              labels = t && find(t[1]);
+            }
             if (labels) await github.rest.issues.addLabels({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, labels });
